@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIAI - Mi Perfil</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo-container">
+            <img src="./imagenes/LOGO.png" alt="KIAI Logo">
+        </div>
+        <nav>
+            <ul>
+                <li><span>🏠</span> INICIO</li>
+                <li class="active" id="menu-perfil"><span>👤</span> PERFIL</li>
+                <li id="menu-mis-firmas"><span>🖋️</span> MIS FIRMAS</li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="content" id="main-content">
+        <header class="profile-banner-centered">
+            <div class="banner-content">
+                <div class="banner-logo-container">
+                    <img src="./imagenes/LOGO.png" alt="KIAI Logo" class="banner-logo">
+                </div>
+                
+                <span class="badge">MI USUARIO</span>
+                <h1>¡Hola de nuevo!</h1>
+                <p>"¡Casi terminamos! Completa este último paso para activar todas las funciones de tu perfil. Tu seguridad es nuestra prioridad, y tu firma digital es la llave para proteger tus documentos."</p>
+            </div>
+        </header>
+
+        <form id="formularioMaestroKiai">
+            
+            <section class="info-card">
+                <h3 class="card-title-kiai">Validación de Identidad</h3>
+                <div class="grid-row">
+                    <div class="input-group">
+                        <label>Nombres *</label>
+                        <input type="text" id="nombres" value="melkis" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Primer Apellido *</label>
+                        <input type="text" id="primerApellido" value="obispo" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Segundo Apellido</label>
+                        <input type="text" id="segundoApellido">
+                    </div>
+                </div>
+                <div class="grid-row mt-20">
+                    <div class="input-group">
+                        <label>Celular *</label>
+                        <input type="text" id="celular" value="+57 3228445832" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Identificación *</label>
+                        <input type="text" id="identificacion" value="1127955216" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Email *</label>
+                        <input type="email" id="email" value="hola@kiai.co" required>
+                    </div>
+                </div>
+                <div class="grid-row mt-20">
+                    <div class="input-group">
+                        <label>Tipo Persona</label>
+                        <select id="tipoPersona"><option>Jurídica</option><option>Natural</option></select>
+                    </div>
+                    <div class="input-group">
+                        <label>NIT *</label>
+                        <input type="text" id="nit" value="9013377519">
+                    </div>
+                    <div class="input-group">
+                        <label>Razón Social *</label>
+                        <input type="text" id="razonSocial" value="KIAI SAS">
+                    </div>
+                </div>
+            </section>
+
+            <section class="info-card">
+                <h3 class="card-title-kiai">Registro de Firma</h3>
+                <div class="signature-container">
+                    <div class="tabs">
+                        <button type="button" class="tab-btn active" id="btn-tab-subir" onclick="switchFirma('subir')">Subir Imagen</button>
+                        <button type="button" class="tab-btn" id="btn-tab-dibujar" onclick="switchFirma('dibujar')">Dibujar Firma</button>
+                    </div>
+
+                    <div id="panel-subir" class="sig-panel active">
+                        <div class="upload-box" onclick="document.getElementById('firmaFile').click()">
+                            <span class="cloud-icon">☁️</span>
+                            <p>Arrastra o selecciona tu firma</p>
+                            <input type="file" id="firmaFile" hidden accept="image/*">
+                        </div>
+                    </div>
+
+                    <div id="panel-dibujar" class="sig-panel">
+                        <canvas id="canvasFirma"></canvas>
+                        <button type="button" class="btn-clear" id="clearCanvas">Limpiar lienzo</button>
+                    </div>
+                </div>
+            </section>
+
+            <div style="text-align: center; margin-top: 40px; padding-bottom: 10px;">
+                <button type="submit" class="btn-yellow" style="padding: 18px 80px; font-size: 18px; font-weight: 700;">
+                    GUARDAR DATOS
+                </button>
+            </div>
+        </form>
+
+        <footer class="footer-kiai">
+            <p>Derechos reservados © 2026</p>
+            <div class="footer-logo">
+                <img src="./imagenes/LOGO.png" alt="kiai logo" class="footer-logo-img">
+            </div>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,423 @@
+/* --- VARIABLES DE MARCA KIAI --- */
+:root {
+    --kiai-orange: #EF781B; /* Color principal para botones y logo */
+    --kiai-turquoise: #87CBC2; /* Color secundario y acentos */
+    --kiai-bg: #F8F9FA; /* Fondo gris muy suave para limpieza */
+    --white: #FFFFFF;
+    --text-main: #2D3436; /* Gris oscuro para texto principal */
+    --text-label: #636E72; /* Gris medio para etiquetas */
+    --border-light: #E0E0E0; /* Gris muy claro para bordes suaves */
+    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.05); /* Sombra suave para amabilidad */
+}
+
+/* --- ESTILOS GENERALES --- */
+body {
+    font-family: 'Poppins', sans-serif; /* Tipografía oficial kiai */
+    background-color: var(--kiai-bg);
+    margin: 0;
+    display: flex;
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- SIDEBAR (Barra Lateral) --- */
+.sidebar {
+    width: 260px;
+    background: var(--white);
+    height: 100vh;
+    border-right: 1px solid var(--border-light);
+    padding: 30px 20px;
+    position: fixed;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-container img {
+    width: 140px; /* Logo más grande y centrado */
+    margin-bottom: 50px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar li {
+    padding: 15px 20px;
+    color: var(--text-label);
+    cursor: pointer;
+    border-radius: 15px; /* Bordes redondeados en menú */
+    margin-bottom: 10px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s ease;
+}
+
+.sidebar li:hover {
+    background-color: rgba(135, 203, 194, 0.1); /* Fondo turquesa suave al pasar mouse */
+    color: var(--kiai-turquoise);
+}
+
+.sidebar li.active {
+    background-color: var(--kiai-turquoise); /* Fondo turquesa para ítem activo */
+    color: var(--white);
+    box-shadow: 0 4px 15px rgba(135, 203, 194, 0.3);
+}
+
+.sidebar li span {
+    font-size: 1.2rem;
+}
+
+/* --- CONTENIDO PRINCIPAL --- */
+.content {
+    flex: 1;
+    margin-left: 260px;
+    padding: 50px;
+    max-width: 1100px;
+    box-sizing: border-box;
+}
+
+.content-header h1 {
+    text-align: center;
+    color: var(--text-main);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 40px;
+    text-transform: none; /* Sin mayúsculas automáticas */
+}
+
+/* --- TARJETAS DE INFORMACIÓN (Cards) --- */
+.info-card {
+    background: var(--white);
+    border: 1px solid var(--border-light);
+    border-radius: 25px; /* Bordes MUY redondeados para amabilidad */
+    padding: 40px;
+    margin-bottom: 30px;
+    box-shadow: var(--shadow-soft); /* Sombra suave oficial */
+    transition: transform 0.3s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-5px); /* Efecto sutil al pasar el mouse */
+}
+
+.info-card h3 {
+    color: var(--text-main);
+    font-size: 20px;
+    margin-bottom: 30px;
+    font-weight: 600;
+    border-bottom: 2px solid var(--kiai-turquoise); /* Línea turquesa debajo del título */
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+/* --- FORMULARIOS --- */
+.grid-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.mt-20 { margin-top: 30px; }
+
+.input-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-label);
+    margin-bottom: 8px;
+}
+
+.input-group input, .input-group select {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid var(--border-light); /* Borde más grueso y suave */
+    border-radius: 12px;
+    background: var(--white);
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    color: var(--text-main);
+    transition: border-color 0.3s ease;
+}
+
+.input-group input:focus, .input-group select:focus {
+    border-color: var(--kiai-turquoise); /* Borde turquesa al enfocar */
+    outline: none;
+}
+
+.link-group {
+    display: flex;
+    align-items: center;
+    padding-top: 25px;
+}
+
+.link-group a {
+    color: var(--kiai-turquoise); /* Enlaces en turquesa */
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.link-group a:hover {
+    color: var(--kiai-orange); /* Naranja al pasar mouse */
+}
+
+/* --- BOTONES --- */
+.button-container {
+    text-align: center;
+    margin-top: 35px;
+}
+
+.btn-yellow {
+    background-color: var(--kiai-orange); /* BOTÓN PRINCIPAL NARANJA */
+    color: var(--white);
+    border: none;
+    padding: 16px 60px;
+    border-radius: 30px; /* Bordes muy redondeados */
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 6px 20px rgba(239, 120, 27, 0.3); /* Sombra naranja */
+    transition: all 0.3s ease;
+}
+
+.btn-yellow:hover {
+    background-color: #D36715; /* Naranja más oscuro al pasar mouse */
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(239, 120, 27, 0.4);
+}
+
+/* --- SECCIÓN DE FIRMA --- */
+.signature-container {
+    border: 2px solid var(--border-light);
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+    background: var(--kiai-bg);
+}
+
+.tabs {
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.tab-btn {
+    background: var(--white);
+    border: 2px solid var(--border-light);
+    color: var(--text-label);
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.3s ease;
+}
+
+.tab-btn:hover {
+    border-color: var(--kiai-turquoise);
+    color: var(--kiai-turquoise);
+}
+
+.tab-btn.active {
+    background: var(--kiai-turquoise); /* TURQUESA PARA PESTAÑA ACTIVA */
+    border-color: var(--kiai-turquoise);
+    color: var(--white);
+    box-shadow: 0 4px 15px rgba(135, 203, 194, 0.3);
+}
+
+.sig-panel { display: none; }
+.sig-panel.active { display: block; }
+
+.upload-box {
+    border: 3px dashed var(--kiai-turquoise); /* Borde punteado turquesa */
+    padding: 50px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    background: var(--white);
+}
+
+.upload-box:hover {
+    background: rgba(135, 203, 194, 0.05);
+}
+
+.cloud-icon {
+    font-size: 50px;
+    color: var(--kiai-turquoise);
+    display: block;
+    margin-bottom: 15px;
+}
+
+.upload-box p {
+    font-weight: 600;
+    color: var(--text-main);
+    margin: 10px 0;
+}
+
+.upload-box small {
+    color: var(--text-label);
+}
+
+canvas {
+    border: 2px solid var(--border-light);
+    background: var(--white);
+    width: 100%;
+    height: 200px;
+    border-radius: 15px;
+    touch-action: none;
+    box-sizing: border-box;
+}
+
+.btn-clear {
+    margin-top: 15px;
+    background: transparent;
+    color: #E74C3C; /* Rojo para limpiar, pero suave */
+    border: 2px solid #E74C3C;
+    padding: 8px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    transition: all 0.3s ease;
+}
+
+.btn-clear:hover {
+    background: #E74C3C;
+    color: var(--white);
+}
+/* --- NUEVO ENCABEZADO CENTRADO (KIAI) --- */
+.profile-banner-centered {
+    text-align: center; /* Centra el texto */
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centra el contenido horizontalmente */
+    justify-content: center;
+    padding: 40px 20px;
+    margin-bottom: 30px;
+}
+
+.banner-content .badge {
+    background-color: rgba(135, 203, 194, 0.2); /* Turquesa suave */
+    color: var(--kiai-turquoise);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    display: inline-block;
+    text-transform: uppercase;
+}
+
+.banner-content h1 {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin: 0 0 10px 0;
+}
+
+.banner-content .highlight {
+    color: var(--kiai-orange); /* Resalte en Naranja Kiai */
+}
+
+.banner-content p {
+    font-size: 16px;
+    color: var(--text-label);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+/* Esto asegura que si la página tiene poco contenido, el footer no suba */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.content {
+    flex: 1; /* Esto empuja el footer hacia abajo */
+}
+
+/* Estilo del Footer igual al de la imagen de referencia */
+.footer-kiai {
+    text-align: center;
+    padding: 30px 0;
+    width: 100%;
+    background-color: transparent;
+    margin-top: 50px; /* Espacio después del botón de guardar */
+}
+
+.footer-kiai p {
+    font-size: 14px;
+    color: #2D3436;
+    margin-bottom: 10px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.footer-logo-img {
+    height: 25px; /* Tamaño pequeño como en la foto */
+    width: auto;
+    display: block;
+    margin: 0 auto;
+}
+/* Contenedor del logo en el banner */
+.banner-logo-container {
+    margin-bottom: 15px; /* Espacio entre el logo y la etiqueta MI USUARIO */
+    display: flex;
+    justify-content: center;
+}
+
+/* Tamaño del logo en el centro */
+.banner-logo {
+    height: 50px; /* Ajusta este valor según prefieras el tamaño */
+    width: auto;
+    filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.1)); /* Opcional: una sombra sutil */
+}
+
+/* Aseguramos que el contenido del banner esté alineado */
+.profile-banner-centered .banner-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+.footer-kiai {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    /* Reducimos este margen al mínimo para que quede justo bajo el botón */
+    margin-top: 10px; 
+    padding-bottom: 20px;
+    background-color: transparent;
+}
+
+.footer-kiai p {
+    font-family: 'Poppins', sans-serif;
+    color: #2D3436;
+    font-size: 14px;
+    margin: 0; /* Quitamos cualquier margen del texto */
+}
+
+.footer-logo-img {
+    height: 20px; /* Un poco más pequeño para que no ocupe tanto espacio */
+    width: auto;
+    margin-top: 5px;
+}
